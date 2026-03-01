@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "One Second Club",
-  description: "One second of a song. Three plays. Three guesses.",
+  description: "One second of a song. Pick a song, set a time, share.",
 };
 
 export default function RootLayout({

@@ -1,6 +1,8 @@
 # One Second Club
 
-A scrappy prototype: guess the song from exactly 1 second of audio. Eight challenges, three plays and three guesses each. No backend.
+Five songs. Pick one, set a start time (seconds), copy the YouTube link. Share it—opens on YouTube at that second.
+
+No API, no backend. Just the links.
 
 ## Run locally
 
@@ -11,18 +13,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Routes
+## Flow
 
-- **Home:** `/` — list of 8 challenges (cards link to `/p/1` … `/p/8`).
-- **Challenge:** `/p/[id]` — play 1 second (max 3 plays), guess (max 3 attempts), get feedback and optional “Listen on YouTube” link.
+- **Home (`/`)** — List of 5 songs. Click one.
+- **Song page (`/s/1` … `/s/5`)** — Enter start time (optional), click “Copy YouTube link”. Link is the YouTube URL with `&t=30` (or whatever you entered). “Open in YouTube” opens it in a new tab.
 
-## Tech
+## Edit the 5 videos
 
-- Next.js 14 (App Router)
-- Tailwind CSS
-- YouTube IFrame API (invisible player, audio only)
-- No database or backend
-
-## Tuning
-
-- Edit `lib/challenges.ts` to set real `start` (seconds), `answer`, `revealTitle`, and `revealArtist` for each track.
+Edit `lib/songs.ts`: change `youtubeId`, `name`, and `listenUrl` for each song.

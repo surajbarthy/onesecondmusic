@@ -8,9 +8,6 @@ declare global {
 const SCRIPT_URL = "https://www.youtube.com/iframe_api";
 let loadPromise: Promise<typeof YT> | null = null;
 
-/**
- * Load the YouTube IFrame API once. Returns a promise that resolves when YT is ready.
- */
 export function loadYouTubeAPI(): Promise<typeof YT> {
   if (typeof window === "undefined") {
     return Promise.reject(new Error("YouTube API can only load in browser"));
@@ -24,11 +21,8 @@ export function loadYouTubeAPI(): Promise<typeof YT> {
     const prev = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       if (prev) prev();
-      if (window.YT) {
-        resolve(window.YT);
-      } else {
-        reject(new Error("YT object not set after API ready"));
-      }
+      if (window.YT) resolve(window.YT);
+      else reject(new Error("YT object not set after API ready"));
     };
     const script = document.createElement("script");
     script.src = SCRIPT_URL;
@@ -40,16 +34,7 @@ export function loadYouTubeAPI(): Promise<typeof YT> {
   return loadPromise;
 }
 
-export type PlayerVars = {
-  controls?: number;
-  modestbranding?: number;
-  rel?: number;
-  fs?: number;
-  iv_load_policy?: number;
-  playsinline?: number;
-};
-
-const DEFAULT_PLAYER_VARS: PlayerVars = {
+const DEFAULT_PLAYER_VARS = {
   controls: 0,
   modestbranding: 1,
   rel: 0,
@@ -58,27 +43,26 @@ const DEFAULT_PLAYER_VARS: PlayerVars = {
   playsinline: 1,
 };
 
-export type CreatePlayerOptions = {
-  videoId: string;
-  containerId: string;
-  playerVars?: PlayerVars;
-};
-
-/**
- * Create a YT.Player instance in the given container. Container should be hidden (e.g. 1px, offscreen).
- */
 export function createPlayer(
   YT: typeof window.YT,
-  options: CreatePlayerOptions
+  options: { videoId: string; containerId?: string; containerElement?: HTMLElement | null }
 ): Promise<YT.Player> {
-  return new Promise((resolve) => {
-    new YT.Player(options.containerId, {
-      height: "1",
-      width: "1",
+  return new Promise((resolve, reject) => {
+    const target = options.containerElement ?? (options.containerId ? document.getElementById(options.containerId) : null);
+    if (!target) {
+      reject(new Error("Player container not found"));
+      return;
+    }
+    new YT.Player(target, {
+      height: "180",
+      width: "320",
       videoId: options.videoId,
-      playerVars: { ...DEFAULT_PLAYER_VARS, ...options.playerVars },
+      playerVars: DEFAULT_PLAYER_VARS,
       events: {
         onReady: (event: YT.PlayerEvent) => resolve(event.target),
+        onError: (event: YT.OnErrorEvent) => {
+          reject(new Error(`YouTube error: ${event.data}`));
+        },
       },
     });
   });

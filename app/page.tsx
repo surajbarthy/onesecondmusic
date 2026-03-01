@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { challenges } from "@/lib/challenges";
+import { songs } from "@/lib/songs";
 
 export default function Home() {
   return (
@@ -9,19 +9,19 @@ export default function Home() {
           One Second Club
         </h1>
         <p className="text-zinc-400 mt-2">
-          One second of a song. Three plays. Three guesses. Go.
+          Pick a song, set a time, copy the YouTube link.
         </p>
       </header>
 
-      <main className="max-w-2xl mx-auto">
-        <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {challenges.map((c) => (
-            <li key={c.id}>
+      <main className="max-w-xl mx-auto">
+        <ul className="space-y-3">
+          {songs.map((song) => (
+            <li key={song.id}>
               <Link
-                href={`/p/${c.id}`}
-                className="block rounded-xl border border-zinc-700 bg-zinc-900/80 p-5 text-center hover:border-zinc-500 hover:bg-zinc-800/80 transition-colors"
+                href={`/s/${song.id}`}
+                className="block rounded-xl border border-zinc-700 bg-zinc-900/80 px-5 py-4 hover:border-zinc-500 hover:bg-zinc-800/80 transition-colors font-medium"
               >
-                <span className="font-medium">Second #{c.id}</span>
+                {song.name}
               </Link>
             </li>
           ))}

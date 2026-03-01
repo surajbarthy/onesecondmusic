@@ -1,5 +1,5 @@
 /**
- * Normalize a string for guess comparison: lowercase, remove punctuation, collapse whitespace.
+ * Normalize string for guess comparison: lowercase, remove punctuation, collapse whitespace.
  */
 export function normalize(s: string): string {
   return s
